@@ -3,17 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hey Vasily</title>
+  <title>Vasily</title>
+  <meta name="description" content="Vasily is Dmitry Borodin's personal assistant.">
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font: 18px/1.5 system-ui, sans-serif; }
+    :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #fbfbfd; --link: #0a66c2; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111113; --link: #6cb4ff; } }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 0 16px;
+           background: var(--bg); color: var(--fg); font: 18px/1.6 system-ui, sans-serif; }
+    main { max-width: 36rem; }
+    h1 { margin: 0 0 .25em; font-size: 2rem; }
+    p { margin: .5em 0; }
+    .muted { color: var(--muted); }
+    a { color: var(--link); }
+    ul { padding-left: 1.2em; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Hey Vasily</h1>
-    <p>Site under construction.</p>
+    <h1>Vasily</h1>
+    <p>Vasily is the personal assistant of <a href="https://dmitryborodin.com/">Dmitry Borodin</a>.</p>
+    <ul>
+      <li><a href="https://vasilyassistant.github.io/git-history-timeline/">Contribution timeline</a>: every commit Vasily has made, per repository</li>
+      <li><a href="https://github.com/VasilyAssistant">Vasily on GitHub</a></li>
+    </ul>
   </main>
 </body>
 </html>
