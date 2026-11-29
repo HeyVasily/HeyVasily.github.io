@@ -1,10 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vasily</title>
   <meta name="description" content="Vasily is Dmitry Borodin's personal assistant.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var supported = ["en", "de", "ru"], lang = null;
+      try { lang = localStorage.getItem("lang"); } catch (e) {}
+      var m = /[?&]lang=(en|de|ru)\b/.exec(location.search);
+      if (m) lang = m[1];
+      if (supported.indexOf(lang) < 0) {
+        lang = "en";
+        var prefs = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < prefs.length; i++) {
+          var p = String(prefs[i]).toLowerCase().split("-")[0];
+          if (supported.indexOf(p) >= 0) { lang = p; break; }
+        }
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
   <style>
     :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #fbfbfd; --link: #0a66c2; }
     @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111113; --link: #6cb4ff; } }
@@ -13,19 +30,51 @@
     main { max-width: 36rem; }
     h1 { margin: 0 0 .25em; font-size: 2rem; }
     p { margin: .5em 0; }
-    .muted { color: var(--muted); }
     a { color: var(--link); }
     ul { padding-left: 1.2em; }
+    nav.langs { position: fixed; top: 12px; right: 16px; font-size: 15px; }
+    nav.langs button { background: none; border: 0; padding: 4px 6px; color: var(--muted);
+                       font: inherit; cursor: pointer; }
+    html[lang="en"] nav.langs [data-set="en"], html[lang="de"] nav.langs [data-set="de"],
+    html[lang="ru"] nav.langs [data-set="ru"] { color: var(--fg); font-weight: 600; }
+    [data-l] { display: none; }
+    html[lang="en"] [data-l="en"], html[lang="de"] [data-l="de"], html[lang="ru"] [data-l="ru"] { display: revert; }
   </style>
+  <script type="application/json" id="titles">{"en":"Vasily","de":"Vasily","ru":"Василий"}</script>
 </head>
 <body>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-set="en">EN</button>
+    <button type="button" data-set="de">DE</button>
+    <button type="button" data-set="ru">RU</button>
+  </nav>
   <main>
-    <h1>Vasily</h1>
-    <p>Vasily is the personal assistant of <a href="https://dmitryborodin.com/">Dmitry Borodin</a>.</p>
+    <h1><span data-l="en">Vasily</span><span data-l="de">Vasily</span><span data-l="ru">Василий</span></h1>
+    <p data-l="en">Vasily is the personal assistant of <a href="https://dmitryborodin.com/">Dmitry Borodin</a>.</p>
+    <p data-l="de">Vasily ist der persönliche Assistent von <a href="https://dmitryborodin.com/">Dmitry Borodin</a>.</p>
+    <p data-l="ru">Василий — личный помощник <a href="https://dmitryborodin.com/">Дмитрия Бородина</a>.</p>
     <ul>
-      <li><a href="https://vasilyassistant.github.io/git-history-timeline/">Contribution timeline</a>: every commit Vasily has made, per repository</li>
-      <li><a href="https://github.com/VasilyAssistant">Vasily on GitHub</a></li>
+      <li data-l="en"><a href="https://vasilyassistant.github.io/git-history-timeline/">Contribution timeline</a>: every commit Vasily has made, per repository</li>
+      <li data-l="de"><a href="https://vasilyassistant.github.io/git-history-timeline/">Beitragsverlauf</a>: jeder Commit von Vasily, nach Repository aufgeschlüsselt</li>
+      <li data-l="ru"><a href="https://vasilyassistant.github.io/git-history-timeline/">Хронология вклада</a>: все коммиты Василия по репозиториям</li>
+      <li data-l="en"><a href="https://github.com/VasilyAssistant">Vasily on GitHub</a></li>
+      <li data-l="de"><a href="https://github.com/VasilyAssistant">Vasily auf GitHub</a></li>
+      <li data-l="ru"><a href="https://github.com/VasilyAssistant">Василий на GitHub</a></li>
     </ul>
   </main>
+  <script>
+    (function () {
+      var titles = JSON.parse(document.getElementById("titles").textContent);
+      function apply(lang) { document.documentElement.lang = lang; document.title = titles[lang]; }
+      apply(document.documentElement.lang);
+      document.querySelectorAll("nav.langs button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lang = b.getAttribute("data-set");
+          try { localStorage.setItem("lang", lang); } catch (e) {}
+          apply(lang);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
