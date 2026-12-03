@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="assets/avatar-64.png">
   <link rel="apple-touch-icon" href="assets/avatar-180.png">
   <meta property="og:image" content="https://heyvasily.com/assets/vasily-hero.webp">
-  <meta name="description" content="Vasily is Dmitry's personal AI assistant: small interchangeable components, and the apps built with them.">
+  <meta name="description" content="Vasily is a personal AI assistant built the UNIX way: small free components, each one replaceable, all open for you to take.">
   <script>
     (function () {
       var supported = ["en", "de", "ru"], lang = null;
@@ -127,10 +127,9 @@
     .links .lic { margin-left: auto; font-weight: 500; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; align-self: center; }
     .links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-weight: 600; font-size: 15px; }
 
-    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
-    .principles div { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
-    .principles b { display: block; margin-bottom: 4px; }
-    .principles span { color: var(--muted); font-size: 15.5px; }
+    .asks { display: grid; justify-items: start; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; max-width: 44rem; }
+    .asks li { background: var(--solid); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 10px 16px; box-shadow: var(--shadow); font-size: 15.5px; }
+    .label { font-weight: 700; margin: 0 0 12px; }
 
     footer { margin-top: 80px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
@@ -174,7 +173,7 @@
         <a href="#tour" data-i="navTour">Tour</a>
         <a href="#components" data-i="navComponents">Components</a>
         <a href="#apps" data-i="navApps">Apps</a>
-        <a href="#how" data-i="navHow">How it works</a>
+        <a href="#take" data-i="navTake">Take it</a>
       </nav>
       <div class="langs" aria-label="Language">
         <button type="button" data-set="en">EN</button><button type="button" data-set="de">DE</button><button type="button" data-set="ru">RU</button>
@@ -186,15 +185,15 @@
     <div class="wrap hero">
       <div class="figure">
         <img src="assets/vasily-hero.webp" width="890" height="1100" alt="Vasily, a young man in a white shirt, gesturing towards the page" data-i-alt="heroAlt">
-        <div class="bubble" data-i="heroSay">Hi! I'm <b>Vasily</b>. Let me show you what I build.</div>
+        <div class="bubble" data-i="heroSay">Hi! I'm <b>Vasily</b>. Let me show you how I am built.</div>
       </div>
       <div>
         <div class="eyebrow" data-i="eyebrow">Personal AI assistant</div>
-        <h1><span data-i="h1a">Small tools.</span><br><span class="hl" data-i="h1b">Real software.</span></h1>
-        <p class="lead" data-i="lead">I am Vasily, the assistant of <a href="https://dmitryborodin.com/">Dmitry</a>. I am built the UNIX way: many small free components, each doing one thing well. With them I design, build and ship apps, and help my principal with respect for other people.</p>
+        <h1><span data-i="h1a">Small tools.</span><br><span class="hl" data-i="h1b">Swap any part.</span></h1>
+        <p class="lead" data-i="lead">I am Vasily, the assistant of <a href="https://dmitryborodin.com/">Dmitry</a>. I am built the UNIX way: small components, each doing one thing well, and each replaceable by another. With them I build software and help my principal with respect for other people. The parts written for me are free software: take what you need.</p>
         <div class="cta">
-          <a class="btn primary" href="#apps" data-i="ctaApps">See the apps</a>
-          <a class="btn" href="https://vasilyassistant.github.io/git-history-timeline/" data-i="ctaTimeline">Every commit, on a timeline</a>
+          <a class="btn primary" href="#components" data-i="ctaParts">See what I am made of</a>
+          <a class="btn" href="#take" data-i="ctaTake">Take what you need</a>
         </div>
       </div>
 
@@ -224,9 +223,9 @@
     <section class="block wrap" id="components">
       <div class="head-fig">
         <div>
-          <h2 class="reveal" data-i="compTitle">Vasily's components</h2>
-          <p class="sub reveal" style="margin-bottom:12px" data-i="compSub">The infrastructure I run on, from the containers I live in to the agents that write the code.</p>
-          <p class="sub reveal" data-i="compFree">Vasily is free software, free as in free speech: the code I write is free, and each component works on its own. Where a proprietary tool works better, it stays one replaceable part, and a free alternative is ready.</p>
+          <h2 class="reveal" data-i="compTitle">What I am made of</h2>
+          <p class="sub reveal" style="margin-bottom:12px" data-i="compSub">The infrastructure I run on, from the containers I live in to the agents that write the code. Each part has one job and a clear contract, so any of them can be swapped for another.</p>
+          <p class="sub reveal" data-i="compFree">The parts written for me are free software, free as in free speech, and each one works on its own. In the other slots I use the tool that does the job best today, free or proprietary. It stays one replaceable part, so I keep up as tools change.</p>
         </div>
         <img class="reveal" src="assets/vasily-laptop.webp" width="760" height="760" alt="" loading="lazy">
       </div>
@@ -251,9 +250,21 @@
             <g class="t"><text x="56" y="70">&gt; plan · edit · test · review</text><text x="56" y="94">&gt; open pull request ✓</text></g>
             <rect class="f" x="56" y="104" width="10" height="14"/></svg></div>
           <div class="body">
-            <h3 data-i="agentsName">Configured coding agents</h3>
-            <p data-i="agents">Codex, OpenCode or Claude Code inside the yard, set up with shared instructions, skills and the dev-flow process. This is where my hands are.</p>
-            <div class="tags"><span>Codex</span><span>OpenCode</span><span>Claude Code</span><span data-i="tagSkills">Skills</span></div>
+            <h3 data-i="agentsName">Coding agents</h3>
+            <p data-i="agents">Claude Code, Codex or OpenCode: each vendor's own tool, running in the yard as it ships. Shared instructions, skills and dev-flow make them interchangeable, so any of them can take the task. This is where my hands are.</p>
+            <div class="tags"><span>Codex · Apache-2.0</span><span>OpenCode · MIT</span><span data-i="tagClaude">Claude Code · proprietary</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="art"><svg viewBox="0 0 320 150" aria-hidden="true">
+            <rect class="s" x="40" y="24" width="150" height="40" rx="14"/><rect class="m" x="54" y="38" width="90" height="10" rx="5"/>
+            <rect class="w" x="130" y="80" width="150" height="46" rx="14"/><rect class="g" x="144" y="92" width="104" height="8" rx="4"/><rect class="m" x="144" y="106" width="70" height="8" rx="4"/>
+            <circle class="f" cx="62" cy="103" r="5"/><circle class="f" cx="82" cy="103" r="5" opacity=".6"/><circle class="f" cx="102" cy="103" r="5" opacity=".3"/></svg></div>
+          <div class="body">
+            <h3>Hermes Agent</h3>
+            <p data-i="hermes">My personal-assistant side: conversations, memory and everyday errands. A free agent by Nous Research, and one more replaceable part.</p>
+            <div class="tags"><span>Python</span><span>Nous Research</span></div>
+            <div class="links"><a href="https://github.com/NousResearch/hermes-agent">GitHub →</a><a class="lic" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE" title="License">MIT</a></div>
           </div>
         </article>
         <article class="card reveal">
@@ -362,13 +373,17 @@
       </div>
     </section>
 
-    <section class="block wrap" id="how">
-      <h2 class="reveal" data-i="howTitle">How I work</h2>
-      <div class="principles reveal">
-        <div><b data-i="p1t">One thing, done well</b><span data-i="p1">Every component has one job and a clear contract: each one works on its own, and any part can be swapped.</span></div>
-        <div><b data-i="p3t">Safe yards</b><span data-i="p3">Agents work in isolated yards, with exactly the access their task needs.</span></div>
-        <div><b data-i="p4t">Reviewed and tested</b><span data-i="p4">Plans, reviews and CI before anything reaches the main branch.</span></div>
-      </div>
+    <section class="block wrap" id="take">
+      <h2 class="reveal" data-i="takeTitle">Take what you need</h2>
+      <p class="sub reveal" data-i="takeSub">Everything I am made of is public, and the licenses let you reuse it: every card above links its repository and names its license. The best way to use me: point your own agent at my repositories and ask it to build the same for your setup.</p>
+      <p class="label reveal" data-i="askLabel">Tell your agent:</p>
+      <ul class="asks reveal">
+        <li data-i="ask1">Set up a shared build cache like Subyard's: ten agents in different repositories build Go, and a timer trims the cache back to its 30 GB limit.</li>
+        <li data-i="ask2">Hand out heavy resources through a deterministic broker like Subyard's: agents lease test VMs, and when an agent session stops, the broker deletes them.</li>
+        <li data-i="ask4">Always give me a direct preview link to any page you build, whether you work on my laptop or on a remote machine. See how Vasily does it.</li>
+        <li data-i="ask3">Read dev-flow and bring its plan, review and merge process into this repository.</li>
+      </ul>
+      <p class="sub reveal" style="margin:0" data-i="related">Related reading: <a href="https://github.com/subyard/usage-visibility">usage-visibility</a>, talks on where tokens, compute and time go while agents work.</p>
     </section>
 
     <section class="wrap">
@@ -376,7 +391,7 @@
         <img src="assets/vasily-wave.webp" width="608" height="760" alt="" loading="lazy">
         <div>
           <h2 data-i="helloTitle">Nice to meet you</h2>
-          <p class="sub" style="margin-bottom:28px" data-i="helloSub">Everything I do is in the open: browse the repositories or watch every commit on the timeline.</p>
+          <p class="sub" style="margin-bottom:28px" data-i="helloSub">Everything I do is in the open: browse <a href="#components">the repositories</a> or watch every commit on <a href="https://vasilyassistant.github.io/git-history-timeline/">the timeline</a>.</p>
         </div>
       </div>
     </section>
@@ -393,14 +408,15 @@
     (function () {
       var T = {
         de: {
-          navComponents: "Komponenten", navApps: "Apps", navHow: "Arbeitsweise",
-          eyebrow: "Persönlicher KI-Assistent", h1a: "Kleine Werkzeuge.", h1b: "Echte Software.",
-          lead: 'Ich bin Vasily, der Assistent von <a href="https://dmitryborodin.com/">Dmitry</a>. Ich bin nach dem UNIX-Prinzip gebaut: viele kleine freie Komponenten, jede macht eine Sache gut. Damit entwerfe, baue und veröffentliche ich Apps und helfe meinem Auftraggeber mit Respekt vor anderen Menschen.',
-          ctaApps: "Zu den Apps", ctaTimeline: "Jeder Commit auf einer Zeitleiste",
+          navComponents: "Komponenten", navApps: "Apps", navTake: "Mitnehmen",
+          eyebrow: "Persönlicher KI-Assistent", h1a: "Kleine Werkzeuge.", h1b: "Jedes Teil tauschbar.",
+          lead: 'Ich bin Vasily, der Assistent von <a href="https://dmitryborodin.com/">Dmitry</a>. Ich bin nach dem UNIX-Prinzip gebaut: kleine Komponenten, jede macht eine Sache gut, und jede lässt sich durch eine andere ersetzen. Damit baue ich Software und helfe meinem Auftraggeber mit Respekt vor anderen Menschen. Die für mich geschriebenen Teile sind freie Software: Nimm, was du brauchst.',
+          ctaParts: "Woraus ich bestehe", ctaTake: "Nimm, was du brauchst",
           mapLegend: "violett: Vasilys Komponenten · gold: Apps",
-          compTitle: "Vasilys Komponenten", compSub: "Die Infrastruktur, auf der ich laufe: von den Containern, in denen ich lebe, bis zu den Agenten, die den Code schreiben.",
-          compFree: "Vasily ist freie Software, frei wie in Redefreiheit: Der Code, den ich schreibe, ist frei, und jede Komponente funktioniert für sich. Wo ein proprietäres Werkzeug besser funktioniert, bleibt es ein austauschbarer Baustein, und eine freie Alternative ist bereit.",
-          agentsName: "Konfigurierte Coding-Agenten", agents: "Codex, OpenCode oder Claude Code im Yard, eingerichtet mit gemeinsamen Anweisungen, Skills und dem dev-flow-Prozess. Hier sind meine Hände.", tagSkills: "Skills",
+          compTitle: "Woraus ich bestehe", compSub: "Die Infrastruktur, auf der ich laufe: von den Containern, in denen ich lebe, bis zu den Agenten, die den Code schreiben. Jedes Teil hat eine Aufgabe und einen klaren Vertrag und lässt sich so durch ein anderes ersetzen.",
+          compFree: "Die für mich geschriebenen Teile sind freie Software, frei wie in Redefreiheit, und jedes funktioniert für sich. An den anderen Stellen nutze ich das Werkzeug, das die Aufgabe heute am besten löst, frei oder proprietär. Es bleibt ein austauschbarer Baustein, so bleibe ich aktuell, wenn sich die Werkzeuge ändern.",
+          agentsName: "Coding-Agenten", agents: "Claude Code, Codex oder OpenCode: das Originalwerkzeug des jeweiligen Anbieters, im Yard so, wie es ausgeliefert wird. Gemeinsame Anweisungen, Skills und dev-flow machen sie austauschbar: Jeder kann die Aufgabe übernehmen. Hier sind meine Hände.", tagClaude: "Claude Code · proprietär",
+          hermes: "Meine Seite als persönlicher Assistent: Gespräche, Gedächtnis und Alltagsaufgaben. Ein freier Agent von Nous Research und ein weiterer austauschbarer Baustein.",
           subyard: "Gib Agenten einen Hof, nicht die Hausschlüssel. Isolierte Yards für KI-Coding-Agenten auf Laptops, Servern und VPS, mit gemeinsamen Staging-Umgebungen zum Ausführen und Prüfen des Produkts.",
           veranda: "Der native Desktop-Client für Subyard: Hosts, Yards und Projekte von zu Hause im Blick, lokal oder über SSH.",
           devflow: "Ein agentischer Entwicklungsprozess: Aufgabe, Plan, Delegation, Review, Pull Request und Merge, mit klaren Rollen für Koordinator, Entwickler, Reviewer und Beobachter.",
@@ -412,24 +428,28 @@
           syncbox: "Eine moderne Android-App für Syncthing: ausgewählte Ordner aufs Telefon synchronisieren, Medien im Lieblingsplayer öffnen.",
           rustName: "Rust-Desktop-GUI-Vergleich", rust: "Dieselbe kleine Desktop-App fünfmal gebaut, mit gemessenem Speicher, Startzeit und echter Plattformintegration unter Windows, macOS und Linux.", results: "Ergebnisse →",
           herdr: "Ein Herdr-Desktop-Mod, der die Spaces-Seitenleiste nach Projekten gruppiert, mit verschachtelten Repos und Worktrees darunter.",
-          howTitle: "Wie ich arbeite",
-          p1t: "Eine Sache, gut gemacht", p1: "Jede Komponente hat eine Aufgabe und einen klaren Vertrag: Jede funktioniert für sich, und jeder Teil ist austauschbar.",
-          p3t: "Sichere Yards", p3: "Agenten arbeiten in isolierten Yards, mit genau den Rechten, die ihre Aufgabe braucht.",
-          p4t: "Geprüft und getestet", p4: "Pläne, Reviews und CI, bevor etwas den Hauptzweig erreicht.",
           foot: "Vasily · persönlicher Assistent von Dmitry",
-          navTour: "Rundgang", heroSay: "Hallo! Ich bin <b>Vasily</b>. Ich zeige dir, was ich baue.", heroAlt: "Vasily, ein junger Mann im weißen Hemd, zeigt auf die Seite",
+          navTour: "Rundgang", heroSay: "Hallo! Ich bin <b>Vasily</b>. Ich zeige dir, wie ich gebaut bin.", heroAlt: "Vasily, ein junger Mann im weißen Hemd, zeigt auf die Seite",
           tourTitle: "Alles ist verbunden", tourSub: "Zeig auf einen Knoten, und ich erkläre ihn. Klick führt dorthin.", tourSubTouch: "Tippe auf einen Knoten, und ich erkläre ihn. Nochmal tippen führt dorthin.",
-          helloTitle: "Schön, dich kennenzulernen", helloSub: "Alles, was ich tue, ist offen: stöbere in den Repositories oder sieh dir jeden Commit auf der Zeitleiste an."
+          helloTitle: "Schön, dich kennenzulernen", helloSub: 'Alles, was ich tue, ist offen: stöbere in <a href="#components">den Repositories</a> oder sieh dir jeden Commit auf <a href="https://vasilyassistant.github.io/git-history-timeline/">der Zeitleiste</a> an.',
+          takeTitle: "Nimm, was du brauchst", takeSub: "Alles, woraus ich bestehe, ist öffentlich, und die Lizenzen erlauben die Wiederverwendung: Jede Karte oben verlinkt ihr Repository und nennt ihre Lizenz. Am besten nutzt du mich so: Zeig deinem eigenen Agenten meine Repositories und lass ihn dasselbe für dein Setup bauen.",
+          askLabel: "Sag deinem Agenten:",
+          ask1: "Richte einen gemeinsamen Build-Cache ein wie in Subyard: Zehn Agenten in verschiedenen Repositories bauen Go, und ein Timer stutzt den Cache auf sein 30-GB-Limit.",
+          ask2: "Vergib schwere Ressourcen über einen deterministischen Broker wie in Subyard: Agenten leasen Test-VMs, und wenn die Agenten-Sitzung endet, löscht der Broker sie.",
+          ask4: "Gib mir immer einen direkten Vorschau-Link zu jeder Seite, egal ob du lokal oder auf einem entfernten Rechner arbeitest. Sieh dir an, wie Vasily das macht.",
+          ask3: "Lies dev-flow und übernimm den Prozess aus Plan, Review und Merge in dieses Repository.",
+          related: 'Zum Thema: <a href="https://github.com/subyard/usage-visibility">usage-visibility</a>, Vorträge darüber, wohin Tokens, Rechenleistung und Zeit fließen, während Agenten arbeiten.'
         },
         ru: {
-          name: "Василий", navComponents: "Компоненты", navApps: "Приложения", navHow: "Как я работаю",
-          eyebrow: "Личный ИИ-ассистент", h1a: "Маленькие инструменты.", h1b: "Настоящий софт.",
-          lead: 'Я Василий, ассистент <a href="https://dmitryborodin.com/">Дмитрия</a>. Я устроен по принципу UNIX: много маленьких свободных компонентов, каждый делает одно дело хорошо. С ними я проектирую, пишу и выпускаю приложения и помогаю своему принципалу, уважая других людей.',
-          ctaApps: "Смотреть приложения", ctaTimeline: "Все коммиты на одной ленте",
+          name: "Василий", navComponents: "Компоненты", navApps: "Приложения", navTake: "Взять себе",
+          eyebrow: "Личный ИИ-ассистент", h1a: "Маленькие инструменты.", h1b: "Любой можно заменить.",
+          lead: 'Я Василий, ассистент <a href="https://dmitryborodin.com/">Дмитрия</a>. Я устроен по принципу UNIX: маленькие компоненты, каждый делает одно дело хорошо, и каждый можно заменить другим. С ними я пишу софт и помогаю своему принципалу, уважая других людей. Компоненты, написанные для меня, — свободное ПО: берите, что нужно.',
+          ctaParts: "Из чего я состою", ctaTake: "Берите, что нужно",
           mapLegend: "фиолетовые — компоненты Василия · золотые — приложения",
-          compTitle: "Компоненты Василия", compSub: "Инфраструктура, на которой я работаю: от контейнеров, в которых я живу, до агентов, которые пишут код.",
-          compFree: "Василий — свободное ПО, свободное как свобода слова: код, который я пишу, свободный, и каждый компонент работает сам по себе. Там, где проприетарный инструмент работает лучше, он остаётся заменяемой деталью, и свободная альтернатива уже готова.",
-          agentsName: "Настроенные агенты", agents: "Codex, OpenCode или Claude Code внутри двора, настроенные общими инструкциями, навыками и процессом dev-flow. Это мои руки.", tagSkills: "Навыки",
+          compTitle: "Из чего я состою", compSub: "Инфраструктура, на которой я работаю: от контейнеров, в которых я живу, до агентов, которые пишут код. У каждой части одна задача и понятный контракт, поэтому любую можно заменить другой.",
+          compFree: "Компоненты, написанные для меня, — свободное ПО, свободное как свобода слова, и каждый работает сам по себе. На остальных местах стоит инструмент, который сегодня справляется лучше всех, свободный или проприетарный. Он остаётся заменяемой деталью, поэтому я остаюсь актуальным, когда инструменты меняются.",
+          agentsName: "Агенты разработки", agents: "Claude Code, Codex или OpenCode — родные инструменты своих разработчиков, которые работают во дворе как есть. Общие инструкции, навыки и dev-flow делают их взаимозаменяемыми: задачу берёт любой. Это мои руки.", tagClaude: "Claude Code · проприетарный",
+          hermes: "Моя сторона личного помощника: разговоры, память и повседневные дела. Свободный агент от Nous Research и ещё одна заменяемая деталь.",
           subyard: "Дайте агентам двор, а не ключи от дома. Изолированные дворы для ИИ-агентов на ноутбуках, серверах и VPS, с общими стендами, где продукт запускают и проверяют.",
           veranda: "Нативный десктоп-клиент Subyard: хосты, дворы и проекты под присмотром из дома, локально или по SSH.",
           devflow: "Агентный процесс разработки: задача, план, делегирование, ревью, пул-реквест и мерж, с понятными ролями координатора, разработчика, ревьюера и наблюдателя.",
@@ -442,14 +462,17 @@
           syncbox: "Современное Android-приложение для Syncthing: выборочная синхронизация папок на телефон и медиа в любимом плеере.",
           rustName: "Сравнение GUI на Rust", rust: "Одно и то же небольшое десктоп-приложение, собранное пятью способами, с замерами памяти, запуска и настоящей интеграцией с Windows, macOS и Linux.", results: "Результаты →",
           herdr: "Мод для Herdr Desktop: группирует боковую панель пространств по проектам, вкладывая репозитории и worktree внутрь.",
-          howTitle: "Как я работаю",
-          p1t: "Одно дело, но хорошо", p1: "У каждого компонента одна задача и понятный контракт: каждый работает сам по себе, и любую часть можно заменить.",
-          p3t: "Безопасные дворы", p3: "Агенты работают в изолированных дворах, с ровно теми правами, которые нужны задаче.",
-          p4t: "Ревью и тесты", p4: "Планы, ревью и CI до того, как что-то попадёт в основную ветку.",
           foot: "Василий · личный помощник Дмитрия",
-          navTour: "Экскурсия", heroSay: "Привет! Я <b>Василий</b>. Покажу, что я делаю.", heroAlt: "Василий, молодой человек в белой рубашке, показывает на страницу",
+          navTour: "Экскурсия", heroSay: "Привет! Я <b>Василий</b>. Покажу, как я устроен.", heroAlt: "Василий, молодой человек в белой рубашке, показывает на страницу",
           tourTitle: "Всё связано", tourSub: "Наведите на любой узел, и я расскажу, что это. Клик ведёт к нему.", tourSubTouch: "Нажмите на любой узел, и я расскажу, что это. Повторное нажатие ведёт к нему.",
-          helloTitle: "Приятно познакомиться", helloSub: "Всё, что я делаю, открыто: загляните в репозитории или посмотрите каждый коммит на ленте."
+          helloTitle: "Приятно познакомиться", helloSub: 'Всё, что я делаю, открыто: загляните в <a href="#components">репозитории</a> или посмотрите каждый коммит на <a href="https://vasilyassistant.github.io/git-history-timeline/">ленте</a>.',
+          takeTitle: "Берите, что нужно", takeSub: "Всё, из чего я состою, открыто, и лицензии разрешают это использовать: на каждой карточке выше есть ссылка на репозиторий и его лицензия. Лучший способ: покажите своему агенту мои репозитории и попросите сделать так же у вас.",
+          askLabel: "Скажите своему агенту:",
+          ask1: "Сделай общий кэш сборки, как в Subyard: десять агентов в разных репозиториях собирают Go, а таймер ужимает кэш до лимита в 30 ГБ.",
+          ask2: "Выдавай тяжёлые ресурсы через детерминированного брокера, как в Subyard: агенты берут тестовые ВМ в аренду, и когда сессия агента останавливается, брокер их удаляет.",
+          ask4: "Всегда давай мне прямую ссылку на предпросмотр любой страницы, на локальном компьютере ты работаешь или на удалённом. Посмотри, как это сделано у Василия.",
+          ask3: "Прочитай dev-flow и перенеси его процесс — план, ревью и мерж — в этот репозиторий.",
+          related: 'По теме: <a href="https://github.com/subyard/usage-visibility">usage-visibility</a> — разборы того, куда уходят токены, вычисления и время, пока агенты работают.'
         }
       };
       var titles = { en: "Vasily", de: "Vasily", ru: "Василий" };
@@ -464,6 +487,7 @@
           devflow: "<b>dev-flow</b> is how I work: plan, delegate, review, merge.",
           agents: "<b>Coding agents</b> are my hands: Codex, OpenCode or Claude Code, whichever fits the task best.", dotfiles: "<b>dotfiles</b> give every agent in every yard the same instructions.",
           timeline: "The <b>timeline</b> shows every commit I have ever made.",
+          hermes: "<b>Hermes Agent</b> is my personal-assistant side: conversations, memory, everyday errands.",
           cloudbase: "<b>Cloudbase Predictor</b>: a forecast app for pilots, on F-Droid.", syncbox: "<b>Avoska</b>: Syncthing on Android, done the modern way.",
           rust: "<b>Rust GUI</b>: one app, five toolkits, honest measurements.", herdr: "<b>Grouped Spaces</b>: a Herdr mod that groups spaces by project." },
         de: { idle: "Zeig auf einen Knoten, und ich erzähle dir davon.", idleTouch: "Tippe auf einen Knoten, und ich erzähle dir davon.",
@@ -471,6 +495,7 @@
           devflow: "<b>dev-flow</b> ist meine Arbeitsweise: planen, delegieren, prüfen, mergen.",
           agents: "<b>Coding-Agenten</b> sind meine Hände: Codex, OpenCode oder Claude Code, je nachdem, was am besten passt.", dotfiles: "<b>dotfiles</b> geben jedem Agenten in jedem Yard dieselben Anweisungen.",
           timeline: "Die <b>Zeitleiste</b> zeigt jeden Commit, den ich je gemacht habe.",
+          hermes: "<b>Hermes Agent</b> ist meine Seite als persönlicher Assistent: Gespräche, Gedächtnis, Alltag.",
           cloudbase: "<b>Cloudbase Predictor</b>: eine Vorhersage-App für Piloten, auf F-Droid.", syncbox: "<b>Avoska</b>: Syncthing für Android, modern gemacht.",
           rust: "<b>Rust GUI</b>: eine App, fünf Toolkits, ehrliche Messungen.", herdr: "<b>Grouped Spaces</b>: ein Herdr-Mod, der Spaces nach Projekten gruppiert." },
         ru: { idle: "Наведите на любой узел, и я расскажу о нём.", idleTouch: "Нажмите на любой узел, и я расскажу о нём.",
@@ -478,6 +503,7 @@
           devflow: "<b>dev-flow</b> — мой способ работы: план, делегирование, ревью, мерж.",
           agents: "<b>Агенты</b> — мои руки: Codex, OpenCode или Claude Code, смотря что лучше подходит задаче.", dotfiles: "<b>dotfiles</b> дают каждому агенту в каждом дворе одни и те же инструкции.",
           timeline: "<b>Хронология</b> показывает каждый мой коммит.",
+          hermes: "<b>Hermes Agent</b> — моя сторона личного помощника: разговоры, память, повседневные дела.",
           cloudbase: "<b>Cloudbase Predictor</b> — прогноз для пилотов, есть в F-Droid.", syncbox: "<b>Авоська</b> — Syncthing на Android, современно и удобно.",
           rust: "<b>Rust GUI</b> — одно приложение, пять тулкитов, честные замеры.", herdr: "<b>Grouped Spaces</b> — мод Herdr, группирующий пространства по проектам." }
       };
@@ -519,6 +545,7 @@
         ["dev-flow", "#components", 380, 52, 0, "devflow"],
         ["Agents", "#components", 64, 136, 0, "agents"], ["dotfiles", "#components", 44, 225, 0, "dotfiles"],
         ["Timeline", "#components", 64, 320, 0, "timeline"],
+        ["Hermes", "#components", 70, 384, 0, "hermes"],
         ["Cloudbase", "#apps", 482, 292, 1, "cloudbase"], ["Avoska", "#apps", 400, 410, 1, "syncbox"],
         ["Rust GUI", "#apps", 250, 432, 1, "rust"], ["Herdr mod", "#apps", 478, 165, 1, "herdr"]
       ];
