@@ -229,6 +229,41 @@
     }
 
     footer .tm { order: 3; flex-basis: 100%; font-size: 13px; }
+    /* ---- section rail ---- */
+    .rail { --w: 8px; position: fixed; z-index: 6; right: 0; top: 64px; bottom: 8px; width: 34px; }
+    .rail .track { position: absolute; top: 0; bottom: 0; right: 4px; width: var(--w); transition: width .15s; }
+    .rail:hover, .rail:focus-within { --w: 16px; }
+    .rail .seg { position: absolute; left: 0; right: 0; border-radius: 99px; background: var(--c); opacity: .45; transition: opacity .2s; }
+    .rail .seg.on { opacity: 1; }
+    .rail .seg:hover, .rail .seg:focus-visible { opacity: 1; outline: none; }
+    .rail .thumb { position: absolute; left: -3px; right: -3px; border-radius: 99px; border: 2px solid var(--fg);
+                   background: color-mix(in srgb, var(--fg) 10%, transparent); box-shadow: 0 0 0 1px var(--bg); cursor: grab; touch-action: none; }
+    .rail.drag .thumb { cursor: grabbing; }
+    .rail .lbl { position: absolute; right: calc(var(--w) + 16px); transform: translateY(-50%); white-space: nowrap;
+                 font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 99px; color: var(--fg);
+                 background: var(--solid); border: 1px solid var(--line); border-left: 4px solid var(--c); box-shadow: var(--shadow);
+                 opacity: 0; pointer-events: none; transition: opacity .15s; text-decoration: none; }
+    .rail:hover .lbl, .rail:focus-within .lbl { opacity: 1; pointer-events: auto; }
+    .rail .lbl.on { background: var(--c); color: #fff; }
+    .rail .lbl:hover { text-decoration: none; filter: brightness(1.08); }
+    .rail .s-intro { --c: var(--accent); } .rail .s-tour { --c: var(--beam); }
+    .rail .s-comp { --c: #8a4fe0; } .rail .s-apps { --c: #c2479e; }
+    .rail .s-cb { --c: #2a74d8; } .rail .s-av { --c: #13936b; } .rail .s-take { --c: #d9822b; }
+    @media (prefers-color-scheme: dark) {
+      .rail .s-comp { --c: #b493ff; } .rail .s-apps { --c: #f08ad8; }
+      .rail .s-cb { --c: #74b4ff; } .rail .s-av { --c: #4fd6a8; } .rail .s-take { --c: #ffb86b; }
+      .rail .lbl.on { color: #0b0d1f; }
+    }
+    @media (max-width: 820px), (hover: none) and (pointer: coarse) {
+      .rail { width: 6px; pointer-events: none; }
+      .rail .track { right: 1px; width: 4px; }
+      .rail .lbl { display: none; }
+      .rail .thumb { left: -1px; right: -1px; border-width: 1px; }
+    }
+    /* on mouse devices the rail replaces the browser scrollbar */
+    @media (hover: hover) and (pointer: fine) and (min-width: 821px) {
+      html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -785,6 +820,79 @@
         }, { threshold: .12 });
         rs.forEach(function (r) { io.observe(r); });
       } else rs.forEach(function (r) { r.classList.add("in"); });
+    })();
+  </script>
+  <nav class="rail" aria-label="Sections">
+    <div class="track"></div>
+  </nav>
+  <script>
+    (function () {
+      var S = [
+        ["top", "s-intro", "name"], ["tour", "s-tour", "navTour"], ["components", "s-comp", "navComponents"],
+        ["apps", "s-apps", "navApps"], ["cloudbase-predictor", "s-cb", null, "Cloudbase Predictor"],
+        ["avoska", "s-av", "avoskaName"], ["take", "s-take", "navTake"]
+      ];
+      var rail = document.querySelector(".rail"), track = rail.querySelector(".track");
+      var src = function (k) { return document.querySelector('header [data-i="' + k + '"], [data-i="' + k + '"]'); };
+      var items = S.map(function (s) {
+        var seg = document.createElement("a"), lbl = document.createElement("a");
+        seg.className = "seg " + s[1]; lbl.className = "lbl " + s[1];
+        seg.href = lbl.href = "#" + s[0]; seg.tabIndex = -1; seg.setAttribute("aria-hidden", "true");
+        track.appendChild(seg); track.appendChild(lbl);
+        return { el: document.getElementById(s[0]), seg: seg, lbl: lbl, key: s[2], text: s[3] };
+      });
+      var thumb = document.createElement("div"); thumb.className = "thumb"; track.appendChild(thumb);
+      var starts = [];
+      function labels() {
+        items.forEach(function (it) { it.lbl.textContent = it.key ? src(it.key).textContent : it.text; });
+      }
+      function layout() {
+        var H = document.documentElement.scrollHeight, th = track.clientHeight;
+        starts = items.map(function (it, i) { return i ? it.el.getBoundingClientRect().top + scrollY : 0; });
+        var last = -1e9;
+        items.forEach(function (it, i) {
+          var a = starts[i] / H, b = (i + 1 < items.length ? starts[i + 1] : H) / H;
+          it.seg.style.top = (a * 100) + "%";
+          it.seg.style.height = "calc(" + ((b - a) * 100) + "% - 2px)";
+          var y = Math.max((a + b) / 2 * th, last + 26); last = y;
+          it.lbl.style.top = y + "px";
+        });
+        // pull labels back up if the stack ran off the bottom
+        var over = last - (th - 10);
+        if (over > 0) for (var i = items.length - 1; i >= 0; i--) {
+          var cur = parseFloat(items[i].lbl.style.top), lim = th - 10 - (items.length - 1 - i) * 26;
+          if (cur > lim) items[i].lbl.style.top = lim + "px";
+        }
+        update();
+      }
+      function update() {
+        var H = document.documentElement.scrollHeight;
+        thumb.style.top = (scrollY / H * 100) + "%";
+        thumb.style.height = (innerHeight / H * 100) + "%";
+        var mark = scrollY + innerHeight * 0.35, on = 0;
+        starts.forEach(function (s, i) { if (mark >= s) on = i; });
+        items.forEach(function (it, i) {
+          it.seg.classList.toggle("on", i === on); it.lbl.classList.toggle("on", i === on);
+        });
+      }
+      // dragging the thumb scrolls the page like a scrollbar
+      var drag = null;
+      thumb.addEventListener("pointerdown", function (e) {
+        drag = { y: e.clientY, s: scrollY }; rail.classList.add("drag");
+        thumb.setPointerCapture(e.pointerId); e.preventDefault();
+      });
+      thumb.addEventListener("pointermove", function (e) {
+        if (!drag) return;
+        var k = document.documentElement.scrollHeight / track.clientHeight;
+        window.scrollTo({ top: drag.s + (e.clientY - drag.y) * k, behavior: "instant" });
+      });
+      function end() { drag = null; rail.classList.remove("drag"); }
+      thumb.addEventListener("pointerup", end); thumb.addEventListener("pointercancel", end);
+      addEventListener("scroll", update, { passive: true });
+      addEventListener("resize", layout);
+      new ResizeObserver(layout).observe(document.body);
+      new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      labels(); layout();
     })();
   </script>
 </body>
