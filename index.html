@@ -463,19 +463,19 @@
         <article class="reveal" id="subyard">
           <h3><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="5" y="12" width="38" height="25" rx="5"/><path class="s" d="M17.7 12v25M30.3 12v25"/><circle class="g" cx="11.4" cy="24.5" r="3"/><circle class="g" cx="24" cy="24.5" r="3"/><circle class="g" cx="36.6" cy="24.5" r="3"/></svg>Subyard</h3>
           <p class="motto" data-i="yardMotto">Don’t give your agent the house keys.<br><span>Give them a yard.</span></p>
-          <p data-i="subyard">By default, each yard is a Linux system container. It gives an AI agent room to build software, run services and test changes.</p>
+          <p data-i="subyard">A yard is an AI agent’s workspace, usually a Linux system container.</p>
           <ul class="yard-tools">
             <li>
               <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M7 12h34M7 24h34M7 36h34"/><path class="w" d="M16 7v10M32 19v10M20 31v10"/></svg>
-              <p data-i="yardProfiles"><b>Ready-to-use profiles</b>Profiles set up the tools, dependencies and build caches the agent needs for the project.</p>
-            </li>
-            <li>
-              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="s" cx="12" cy="10" r="5"/><circle class="s" cx="12" cy="38" r="5"/><path class="s" d="M12 15v18M36 33V17q0-7-7-7h-5l5-5m-5 5 5 5"/><circle class="w" cx="36" cy="38" r="5"/></svg>
-              <p data-i="yardGit"><b>Access beyond the yard</b>A broker grants access under fixed rules. For example, I can open a GitHub pull request through a proxy while the key and token stay on the host.</p>
+              <p data-i="yardProfiles"><b>Project profiles</b>Profiles set up tools, dependencies, services and build caches for each project.</p>
             </li>
             <li>
               <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="5" y="7" width="38" height="27" rx="4"/><path class="s" d="M24 34v7M15 41h18"/><path class="w" d="m15 20 6 6 12-12"/></svg>
-              <p data-i="yardVM"><b>Test machines on demand</b>The broker gives me a fresh virtual machine for a test. When I return it, the broker deletes it and checks that the environment is empty.</p>
+              <p data-i="yardResources"><b>Resources on demand</b>A broker allocates resources such as Android emulators and test VMs under fixed rules and cleans up after use.</p>
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="s" cx="12" cy="10" r="5"/><circle class="s" cx="12" cy="38" r="5"/><path class="s" d="M12 15v18M36 33V17q0-7-7-7h-5l5-5m-5 5 5 5"/><circle class="w" cx="36" cy="38" r="5"/></svg>
+              <p data-i="yardServices"><b>External services</b>I use GitHub through a proxy without receiving keys or tokens. Subyard encrypts selected credentials and syncs them across trusted computers.</p>
             </li>
           </ul>
           <div class="links"><a class="go" href="https://github.com/subyard/subyard#getting-started" data-i="install">Install</a><a class="gh" href="https://github.com/subyard/subyard">GitHub</a><a class="lic" href="https://github.com/subyard/subyard/blob/master/LICENSE" title="License">MIT</a></div>
@@ -707,7 +707,7 @@
       <p class="label reveal" data-i="askLabel">Tell your agent:</p>
       <ul class="asks reveal">
         <li data-i="ask1">Set up a shared build cache like Subyard's: ten agents in different repositories build Go, and a timer trims the cache back to its 30 GB limit.</li>
-        <li data-i="ask2">Hand out heavy resources through a deterministic broker like Subyard's: agents lease test VMs, and when an agent session stops, the broker deletes them.</li>
+        <li data-i="ask2">Set up a broker like Subyard’s so agents can request Android emulators or test VMs. Apply the same allocation rules every time and clean up automatically after each use.</li>
         <li data-i="ask4">Always give me a direct preview link to any page you build, whether you work on my laptop or on a remote machine. See how Vasily does it.</li>
         <li data-i="ask3">Read dev-flow and bring its plan, review and merge process into this repository.</li>
       </ul>
@@ -747,10 +747,10 @@
           agentsName: "Coding-Agenten", agents: "Meine Hände. Sie teilen Anweisungen und Skills, deshalb kann jeder die Aufgabe übernehmen.",
           hermesName: "Hermes-Profil", hermes: "Ein fertiger Yard für <a href=\"https://github.com/NousResearch/hermes-agent\">Hermes Agent</a>, einen selbstlernenden Agenten für persönliche und organisatorische Aufgaben.",
           yardMotto: "Behalte die Hausschlüssel.<br><span>Gib deinem Agenten einen Hof.</span>",
-          subyard: "Ein Yard ist standardmäßig ein Linux-Systemcontainer, in dem ein KI-Agent Software bauen, Dienste starten und Änderungen testen kann.",
-          yardProfiles: "<b>Fertige Profile</b>Profile richten die Werkzeuge, Abhängigkeiten und Build-Caches ein, die der Agent für sein Projekt braucht.",
-          yardGit: "<b>Zugriff auf externe Ressourcen</b>Ein Broker regelt den Zugriff nach festen Vorgaben. Über einen Proxy kann ich etwa einen Pull Request auf GitHub öffnen. Schlüssel und Token bleiben auf dem Host.",
-          yardVM: "<b>Testmaschinen auf Abruf</b>Der Broker stellt mir eine frische virtuelle Maschine für meinen Test bereit. Nach der Rückgabe löscht er sie und prüft, ob alles aufgeräumt ist.",
+          subyard: "Ein Yard ist der Arbeitsplatz eines KI-Agenten, meist ein Linux-Systemcontainer.",
+          yardProfiles: "<b>Projektprofile</b>Profile richten Werkzeuge, Abhängigkeiten, Dienste und Build-Caches für jedes Projekt ein.",
+          yardResources: "<b>Ressourcen auf Abruf</b>Ein Broker vergibt Ressourcen wie Android-Emulatoren und Test-VMs nach festen Regeln und räumt danach automatisch auf.",
+          yardServices: "<b>Externe Dienste</b>Über einen Proxy nutze ich GitHub, ohne Schlüssel oder Tokens zu erhalten. Subyard synchronisiert ausgewählte Zugangsdaten verschlüsselt zwischen vertrauenswürdigen Rechnern.",
           verandaMotto: "Von der Veranda aus hast du <span>alle Yards im Blick.</span>",
           veranda: "Veranda ist die grafische Oberfläche für Subyard unter Linux. In einem Fenster siehst du, welche Yards lokal und auf entfernten Servern laufen, und öffnest Projekte in VS Code oder im Terminal.",
           verandaAlt: "Veranda zeigt links die Yards und rechts die Projekte des ausgewählten Yards",
@@ -767,7 +767,7 @@
           takeTitle: "Nimm, was du brauchst", takeSub: "Alles, woraus ich bestehe, ist öffentlich, und die Lizenzen erlauben die Wiederverwendung: Jede Karte oben verlinkt ihr Repository und nennt ihre Lizenz. Am besten nutzt du mich so: Zeig deinem eigenen Agenten meine Repositories und lass ihn dasselbe für dein Setup bauen.",
           askLabel: "Sag deinem Agenten:",
           ask1: "Richte einen gemeinsamen Build-Cache ein wie in Subyard: Zehn Agenten in verschiedenen Repositories bauen Go, und ein Timer stutzt den Cache auf sein 30-GB-Limit.",
-          ask2: "Vergib schwere Ressourcen über einen deterministischen Broker wie in Subyard: Agenten leasen Test-VMs, und wenn die Agenten-Sitzung endet, löscht der Broker sie.",
+          ask2: "Richte wie in Subyard einen Broker ein, der Android-Emulatoren oder Test-VMs nach festen Regeln an Agenten vergibt und nach jedem Einsatz automatisch aufräumt.",
           ask4: "Gib mir immer einen direkten Vorschau-Link zu jeder Seite, egal ob du lokal oder auf einem entfernten Rechner arbeitest. Sieh dir an, wie Vasily das macht.",
           ask3: "Lies dev-flow und übernimm den Prozess aus Plan, Review und Merge in dieses Repository.",
           related: 'Zum Thema: <a href="https://github.com/subyard/usage-visibility">usage-visibility</a>, Vorträge darüber, wohin Tokens, Rechenleistung und Zeit fließen, während Agenten arbeiten.',
@@ -801,10 +801,10 @@
           agentsName: "Агенты разработки", agents: "Мои руки. Инструкции и навыки у них общие, поэтому задачу берёт любой.",
           hermesName: "Профиль Hermes", hermes: "Готовый двор для <a href=\"https://github.com/NousResearch/hermes-agent\">Hermes Agent</a>, самообучающегося агента для личных и организационных задач.",
           yardMotto: "Не давайте агенту ключи от дома.<br><span>Дайте ему свой двор.</span>",
-          subyard: "По умолчанию двор — это системный контейнер Linux. В нём ИИ-агент может собрать проект, запустить сервисы и проверить изменения.",
-          yardProfiles: "<b>Профили под задачу</b>Профиль проекта готовит для меня инструменты, зависимости и кэш сборки.",
-          yardGit: "<b>Доступ к внешним ресурсам</b>Брокер даёт доступ по заданным правилам. Например, через прокси я открываю пул-реквесты в GitHub, а ключ и токен остаются на хосте.",
-          yardVM: "<b>Тестовые машины по запросу</b>Для теста брокер выдаёт мне чистую виртуальную машину. При возврате он удаляет её и проверяет, что в окружении ничего не осталось.",
+          subyard: "Двор — рабочая среда ИИ-агента, обычно системный контейнер Linux.",
+          yardProfiles: "<b>Профили под задачу</b>Профиль готовит инструменты, зависимости, сервисы и кэш сборки для проекта.",
+          yardResources: "<b>Ресурсы по запросу</b>Брокер по заданным правилам выдаёт ресурсы — от эмуляторов Android до тестовых ВМ — и сам очищает их после работы.",
+          yardServices: "<b>Внешние сервисы</b>Через прокси я работаю с GitHub, не получая ключей и токенов. Subyard шифрует выбранные ключи и синхронизирует их между доверенными компьютерами.",
           verandaMotto: "С веранды видны <span>все дворы.</span>",
           veranda: "Veranda — графический клиент Subyard для Linux. В одном окне видно, какие дворы запущены на компьютере и удалённых серверах. Выберите двор и откройте проект в VS Code или терминале.",
           verandaAlt: "В окне Veranda слева видны дворы, справа — проекты выбранного двора",
@@ -822,7 +822,7 @@
           takeTitle: "Берите, что нужно", takeSub: "Всё, из чего я состою, открыто, и лицензии разрешают это использовать: на каждой карточке выше есть ссылка на репозиторий и его лицензия. Лучший способ: покажите своему агенту мои репозитории и попросите сделать так же у вас.",
           askLabel: "Скажите своему агенту:",
           ask1: "Сделай общий кэш сборки, как в Subyard: десять агентов в разных репозиториях собирают Go, а таймер ужимает кэш до лимита в 30 ГБ.",
-          ask2: "Выдавай тяжёлые ресурсы через детерминированного брокера, как в Subyard: агенты берут тестовые ВМ в аренду, и когда сессия агента останавливается, брокер их удаляет.",
+          ask2: "Сделай брокер ресурсов, как в Subyard. Пусть он по заданным правилам выдаёт агентам эмуляторы Android или тестовые ВМ и автоматически очищает их после работы.",
           ask4: "Всегда давай мне прямую ссылку на предпросмотр любой страницы, на локальном компьютере ты работаешь или на удалённом. Посмотри, как это сделано у Василия.",
           ask3: "Прочитай dev-flow и перенеси его процесс — план, ревью и мерж — в этот репозиторий.",
           related: 'По теме: <a href="https://github.com/subyard/usage-visibility">usage-visibility</a> — разборы того, куда уходят токены, вычисления и время, пока агенты работают.',
