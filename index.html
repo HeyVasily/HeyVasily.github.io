@@ -122,22 +122,24 @@
     .ico .s { stroke: var(--accent); fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
     .ico .w { stroke: var(--beam); fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
     .ico .f { fill: var(--accent); } .ico .g { fill: var(--beam); } .ico .m { fill: var(--muted); opacity: .4; }
-    .yards { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 16px; }
-    .yards article { display: flex; flex-direction: column; gap: 14px; padding: clamp(18px, 2.2vw, 28px);
-                     border-radius: 22px; background: var(--solid); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .yard-feature { display: flex; flex-direction: column; gap: 14px; padding: clamp(18px, 2.2vw, 28px);
+                    border-radius: 22px; background: var(--solid); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    #components { container-type: inline-size; }
+    @container (min-width: 656px) { .yard-feature { grid-row: span 2; } }
+    @container (min-width: 992px) { .yard-feature { grid-column: span 2; } }
     #components article { scroll-margin-top: 76px; }
-    .yards h3 { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; line-height: 1.2; margin: 0; }
-    .yards p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
-    .yards .motto { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.25; letter-spacing: -.02em;
-                    font-weight: 700; color: var(--fg); text-wrap: balance; }
+    .yard-feature h3 { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; line-height: 1.2; margin: 0; }
+    .yard-feature p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+    .yard-feature .motto { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.25; letter-spacing: -.02em;
+                          font-weight: 700; color: var(--fg); text-wrap: balance; }
     .motto span { color: var(--accent); }
-    .yards .links { margin-top: auto; padding-top: 4px; }
+    .yard-feature .links { margin-top: auto; padding-top: 4px; }
     .yard-tools { display: grid; gap: 14px; padding: 0; list-style: none; margin: auto 0; }
     .yard-tools li { display: flex; gap: 12px; }
     .yard-tools .ico { flex: none; width: 36px; height: 36px; padding: 4px; border-radius: 10px; }
     .yard-tools b { display: block; color: var(--fg); }
-    .veranda-shot { margin: auto; max-width: 410px; cursor: zoom-in; }
-    .veranda-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .veranda-shot { display: block; width: min(100%, 172px); margin-top: 8px; cursor: zoom-in; }
+    .veranda-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
     #projects h2 { margin-bottom: .7em; }
     /* the links of a project always stand in one order: the app, its code on GitHub, its licence */
     .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; font-size: 14px; font-weight: 600; }
@@ -177,7 +179,6 @@
       /* Reserve room for the hint so the map stays under the second tap. */
       .tour .bubble { position: relative; top: auto; left: auto; width: 100%; max-width: none; min-height: calc(3lh + 22px); border-bottom-left-radius: 18px; }
       .head-fig { gap: 12px; } .head-fig img { width: 120px; }
-      .yards { grid-template-columns: 1fr; }
       .hello { grid-template-columns: 1fr; padding: 0 20px; } .hello img { width: 200px; margin: 0 auto; order: 2; }
       .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 28px; }
       .wrap { padding-left: 16px; padding-right: 16px; }
@@ -459,8 +460,8 @@
         </div>
         <img class="reveal" src="assets/vasily-laptop.webp" width="760" height="760" alt="" loading="lazy">
       </div>
-      <div class="yards">
-        <article class="reveal" id="subyard">
+      <div class="grid">
+        <article class="yard-feature reveal" id="subyard">
           <h3><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="5" y="12" width="38" height="25" rx="5"/><path class="s" d="M17.7 12v25M30.3 12v25"/><circle class="g" cx="11.4" cy="24.5" r="3"/><circle class="g" cx="24" cy="24.5" r="3"/><circle class="g" cx="36.6" cy="24.5" r="3"/></svg>Subyard</h3>
           <p class="motto" data-i="yardMotto">Don’t give your agent the house keys.<br><span>Give them a yard.</span></p>
           <p data-i="subyard">A yard is an AI agent’s workspace, usually a Linux system container.</p>
@@ -480,15 +481,16 @@
           </ul>
           <div class="links"><a class="go" href="https://github.com/subyard/subyard#getting-started" data-i="install">Install</a><a class="gh" href="https://github.com/subyard/subyard">GitHub</a><a class="lic" href="https://github.com/subyard/subyard/blob/master/LICENSE" title="License">MIT</a></div>
         </article>
-        <article class="reveal" id="veranda">
-          <h3><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="5" y="8" width="38" height="32" rx="5"/><path class="s" d="M5 16h38M17 16v24"/><path class="w" d="M22 23h15M22 29h11"/></svg>Veranda</h3>
-          <p class="motto" data-i="verandaMotto">From the veranda, you can see <span>every yard.</span></p>
-          <p data-i="veranda">Veranda is Subyard’s graphical desktop companion for Linux. See local and remote yards in one window, check which ones are running and open a project in VS Code or a terminal.</p>
-          <a class="veranda-shot" href="assets/veranda.png"><img src="assets/veranda.png" width="1002" height="705" loading="lazy" alt="Veranda with yards on the left and the selected yard’s projects on the right" data-i-alt="verandaAlt"></a>
+        <article class="card reveal" id="veranda">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="5" y="8" width="38" height="32" rx="5"/><path class="s" d="M5 16h38M17 16v24"/><path class="w" d="M22 23h15M22 29h11"/></svg>
+          <div>
+            <h3>Veranda</h3>
+            <p data-i="verandaMotto">From the veranda, you can see every yard.</p>
+            <p data-i="veranda">A graphical client for Subyard.</p>
+            <a class="veranda-shot" href="assets/veranda.png"><img src="assets/veranda.png" width="1002" height="705" loading="lazy" alt="Veranda with yards on the left and the selected yard’s projects on the right" data-i-alt="verandaAlt"></a>
+          </div>
           <div class="links"><a class="gh" href="https://github.com/subyard/veranda">GitHub</a><a class="lic" href="https://github.com/subyard/veranda/blob/master/LICENSE" title="License">MIT</a></div>
         </article>
-      </div>
-      <div class="grid">
         <article class="card reveal" id="agents">
           <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="5" y="9" width="38" height="30" rx="5"/><path class="w" d="M12 18l6 6-6 6"/><path class="s" d="M23 31h12"/></svg>
           <div>
@@ -751,8 +753,8 @@
           yardProfiles: "<b>Projektprofile</b>Profile richten Werkzeuge, Abhängigkeiten, Dienste und Build-Caches für jedes Projekt ein.",
           yardResources: "<b>Ressourcen auf Abruf</b>Ein Broker vergibt Ressourcen wie Android-Emulatoren und Test-VMs nach festen Regeln und räumt danach automatisch auf.",
           yardServices: "<b>Externe Dienste</b>Über einen Proxy nutze ich GitHub, ohne Schlüssel oder Tokens zu erhalten. Subyard synchronisiert ausgewählte Zugangsdaten verschlüsselt zwischen vertrauenswürdigen Rechnern.",
-          verandaMotto: "Von der Veranda aus hast du <span>alle Yards im Blick.</span>",
-          veranda: "Veranda ist die grafische Oberfläche für Subyard unter Linux. In einem Fenster siehst du, welche Yards lokal und auf entfernten Servern laufen, und öffnest Projekte in VS Code oder im Terminal.",
+          verandaMotto: "Von der Veranda aus hast du alle Yards im Blick.",
+          veranda: "Ein grafischer Client für Subyard.",
           verandaAlt: "Veranda zeigt links die Yards und rechts die Projekte des ausgewählten Yards",
           devflow: "Ein Entwicklungsprozess für Agenten: Plan, Review, Pull Request, Merge.",
           dotfiles: "Ein Satz Anweisungen für jeden Agenten in jedem Yard.",
@@ -805,8 +807,8 @@
           yardProfiles: "<b>Профили под задачу</b>Профиль готовит инструменты, зависимости, сервисы и кэш сборки для проекта.",
           yardResources: "<b>Ресурсы по запросу</b>Брокер по заданным правилам выдаёт ресурсы — от эмуляторов Android до тестовых ВМ — и сам очищает их после работы.",
           yardServices: "<b>Внешние сервисы</b>Через прокси я работаю с GitHub, не получая ключей и токенов. Subyard шифрует выбранные ключи и синхронизирует их между доверенными компьютерами.",
-          verandaMotto: "С веранды видны <span>все дворы.</span>",
-          veranda: "Veranda — графический клиент Subyard для Linux. В одном окне видно, какие дворы запущены на компьютере и удалённых серверах. Выберите двор и откройте проект в VS Code или терминале.",
+          verandaMotto: "С веранды видны все дворы.",
+          veranda: "Графический клиент Subyard.",
           verandaAlt: "В окне Veranda слева видны дворы, справа — проекты выбранного двора",
           devflow: "Процесс разработки для агентов: план, ревью, пул-реквест, мерж.",
           dotfiles: "Единые инструкции для каждого агента в каждом дворе.",
