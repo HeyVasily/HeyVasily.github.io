@@ -119,6 +119,7 @@
     .card h3 { margin: 0 0 2px; font-size: 1.15rem; line-height: 1.35; }
     .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
     .ico { width: 48px; height: 48px; padding: 6px; border-radius: 13px; background: var(--bg2); }
+    .ico.own { padding: 0; background: none; }
     .ico .s { stroke: var(--accent); fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
     .ico .w { stroke: var(--beam); fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
     .ico .f { fill: var(--accent); } .ico .g { fill: var(--beam); } .ico .m { fill: var(--muted); opacity: .4; }
@@ -141,6 +142,7 @@
     .veranda-shot { display: block; width: min(100%, 172px); margin-top: 8px; cursor: zoom-in; }
     .veranda-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
     #projects h2 { margin-bottom: .7em; }
+    @media (min-width: 720px) { #projects .grid { grid-template-columns: 1fr 1fr; } }
     /* the links of a project always stand in one order: the app, its code on GitHub, its licence */
     .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; font-size: 14px; font-weight: 600; }
     .links a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--solid); color: var(--fg); white-space: nowrap; }
@@ -462,7 +464,7 @@
       </div>
       <div class="grid">
         <article class="yard-feature reveal" id="subyard">
-          <h3><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="5" y="12" width="38" height="25" rx="5"/><path class="s" d="M17.7 12v25M30.3 12v25"/><circle class="g" cx="11.4" cy="24.5" r="3"/><circle class="g" cx="24" cy="24.5" r="3"/><circle class="g" cx="36.6" cy="24.5" r="3"/></svg>Subyard</h3>
+          <h3><img class="ico own" src="assets/subyard-logo.svg" width="48" height="48" alt="">Subyard</h3>
           <p class="motto" data-i="yardMotto">Don’t give your agent the house keys.<br><span>Give them a yard.</span></p>
           <p data-i="subyard">A yard is an AI agent’s workspace, usually a Linux system container.</p>
           <ul class="yard-tools">
@@ -611,15 +613,15 @@
         </div>
         <div class="app-get">
           <div class="app-cta">
-            <a class="btn primary" href="https://cloudbasepredictor.github.io/launch-sites/"><span data-i="lsOpen">Map and data</span> →</a>
-            <a class="btn" href="https://cloudbasepredictor.github.io/launch-sites/contribute/"><span data-i="lsAdd">Add your launch</span> →</a>
+            <a class="btn primary" href="https://openlaunches.org/"><span data-i="lsOpen">Map and data</span> →</a>
+            <a class="btn" href="https://openlaunches.org/contribute/"><span data-i="lsAdd">Add your launch</span> →</a>
           </div>
           <p class="app-foot"><a class="gh" href="https://github.com/CloudbasePredictor/launch-sites">GitHub</a><a class="app-lic" href="https://github.com/CloudbasePredictor/launch-sites/blob/master/LICENSE" data-i="lsCode">Code: MIT</a><a class="app-lic" href="https://github.com/CloudbasePredictor/launch-sites/blob/master/LICENSE-DATA.md" data-i="lsData">Data: CC BY-SA 4.0, ODbL 1.0</a></p>
         </div>
       </div>
       <div class="app-world">
         <img src="assets/apps/ls-map.svg" width="2000" height="892" alt="World map with a dot at every launch of the database" data-i-alt="lsAltMap" loading="lazy">
-        <p><a href="https://cloudbasepredictor.github.io/launch-sites/v2/combined-by-sa/NOTICE.txt">ParaglidingEarth, FFVL, HPGT flysteder · CC BY-SA 4.0</a></p>
+        <p><a href="https://openlaunches.org/v2/combined-by-sa/NOTICE.txt">ParaglidingEarth, FFVL, HPGT flysteder · CC BY-SA 4.0</a></p>
       </div>
     </section>
 
@@ -676,6 +678,14 @@
     <section class="block wrap" id="projects">
       <h2 class="reveal" data-i="moreTitle">More projects</h2>
       <div class="grid">
+        <article class="card reveal" id="avoska-desktop">
+          <img class="ico" src="assets/apps/avd-logo.svg" width="48" height="48" alt="" loading="lazy">
+          <div>
+            <h3>Avoska Desktop</h3>
+            <p data-i="avDesktop">A Syncthing client: one table shows what is synced with which device. In development.</p>
+          </div>
+          <div class="links"><a class="gh" href="https://github.com/HeyVasily/avoska-desktop">GitHub</a><a class="lic" href="https://github.com/HeyVasily/avoska-desktop/blob/master/LICENSE" title="License">MPL-2.0</a></div>
+        </article>
         <article class="card reveal">
           <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="6" y="9" width="17" height="5" rx="2.5"/><rect class="g" x="6" y="18" width="27" height="5" rx="2.5"/><rect class="f" x="6" y="27" width="13" height="5" rx="2.5"/><rect class="m" x="6" y="36" width="36" height="5" rx="2.5"/></svg>
           <div>
@@ -783,6 +793,7 @@
           proprietary: "proprietär",
           terrain: "Geländehöhen der Welt in kleinen Dateien. Cloudbase Predictor verfeinert damit seine Thermik.",
           moreTitle: "Weitere Projekte",
+          avDesktop: "Ein Syncthing-Client: Eine Tabelle zeigt, was mit welchem Gerät synchronisiert wird. In Entwicklung.",
           lsFree: "Kostenlos und offen · für alle",
           lsWhat: "Gleitschirm-Startplätze der ganzen Welt in einer offenen Datenbank.",
           lsMore: "Über 12.000 Startplätze und 5.000 Landeplätze. Nutze sie für jede App, jede Website und jedes Projekt.",
@@ -838,6 +849,7 @@
           proprietary: "проприетарный",
           terrain: "Высоты рельефа всего мира в небольших файлах. По ним Cloudbase Predictor уточняет термики.",
           moreTitle: "Ещё проекты",
+          avDesktop: "Клиент Syncthing: в одной таблице видно, что с каким устройством синхронизируется. В разработке.",
           lsFree: "Бесплатно и открыто · для всех",
           lsWhat: "Парапланерные старты всего мира в одной открытой базе.",
           lsMore: "Больше 12 000 стартов и 5 000 посадок. Берите для любого приложения, сайта или проекта.",
