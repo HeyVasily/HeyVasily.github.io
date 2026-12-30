@@ -1,0 +1,35 @@
+name: Links
+
+# Every link of the site has to open. Also once a week, because other sites change on their own.
+on:
+  pull_request:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The German and Russian texts are strings of a script, which lychee skips in HTML.
+      - name: Copy the page as plain text for the links in the translations
+        run: sed 's/\\"/"/g' index.html > "$RUNNER_TEMP/page.txt"
+      # Google Play shows the store pages only to testers and answers everyone else with 404.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress --verbose --include-fragments --timeout 30
+            --exclude '^https://play\.google\.com/store/apps/details'
+            -- index.html LICENSE ${{ runner.temp }}/page.txt
