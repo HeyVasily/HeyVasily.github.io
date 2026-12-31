@@ -33,3 +33,22 @@ jobs:
             --no-progress --verbose --include-fragments --timeout 30
             --exclude '^https://play\.google\.com/store/apps/details'
             -- index.html LICENSE ${{ runner.temp }}/page.txt
+
+  # Nobody waits for the weekly run, so a broken link gets an issue, one at a time.
+  issue:
+    name: Issue for the weekly run
+    needs: links
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: A link of the site does not open
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: |
+          open=$(gh issue list --state open --limit 200 --json title --jq '[.[] | select(.title == env.TITLE)] | length')
+          if [ "$open" = 0 ]; then gh issue create --title "$TITLE" --body "The weekly check found it: $RUN"; fi
